@@ -327,24 +327,46 @@ PhyGNN保留公开图聚合模块并增加预测头，是任务适配而非原�
 
 ### 4.5 工业预测曲线示例
 
+**图1：动态变化区间的单次预测对比。** 电解槽监控信号包含较长的相对平稳区间，两模型在这些区间的预测往往接近。全局平均MSE未必能完整反映局部变化的预测差异，因此进一步分析三个通道中的四个96 s区间。由于缺少运行状态标签，本文将其称为“动态变化区间”，不将其直接认定为已确认的工况切换。
+
 <p align="center">
-  <a href="figures/industrial/lowpass_test_predictions.pdf"><img src="figures/industrial/lowpass_test_predictions.png?v=flow96-pressure-weighted24-20261110" alt="CTF与PRCTF对比：上图为氢气出口流量的96秒完整预测直接拼接，下图为最短提前24秒、按验证误差加权融合的仪表空气总管压力预测" width="100%"></a>
+  <a href="figures/industrial/selected_dynamic_intervals.pdf"><img src="figures/industrial/selected_dynamic_intervals.png" alt="三个电解槽通道中四个动态变化区间的单次96秒预测对比，蓝色为真值、珊瑚红为PRCTF、灰色为CTF" width="100%"></a>
 </p>
 
-**在这两个通道及对应的使用策略下，PRCTF的MSE均低于CTF。** 氢气流量下降过程中，PRCTF减轻了CTF持续高估流量的现象。两个面板采用不同的预测使用方式，分别说明如下：
+每个面板展示**96 s已知历史和一次性输出的完整96 s预测**。CTF与PRCTF使用相同历史输入，预测区间内不使用新增观测，不进行重叠平均、曲线平移或额外输出滤波；灰色背景表示已知历史。
 
-- **（a）氢气出口流量FT010304：** 输入96秒真实历史，一次预测未来96秒，间隔96秒后更新；保留全部96个输出点，直接按时间拼接，不作重叠平均。面板展示选定的前**960秒**，[局部与完整测试段图](figures/industrial/flow_block96_detail_and_full.pdf)同时提供完整时间线。
-- **（b）仪表空气总管现场压力PT010003：** 严格使用**相同最短提前量对照图中的C面板**所对应的曲线。每**12秒**更新一次，仅保留提前**24–96秒**的预测，依据各模型在验证集上的分步MSE倒数对重叠结果加权。此处是验证误差加权，不是等权平均。面板展示全部**4847个测试观测点**，阴影为最初96秒的融合预热区。
+为补充MSE，引入**时间畸变指数（Temporal Distortion Index, TDI）**评价时间对齐程度。首先按平方欧氏距离获得动态时间规整（DTW）的最优对齐路径`pi*`，再计算匹配点的时间索引偏差，其中`H = 96`，`i`和`j`分别为预测与真值的索引：
 
-下表按原物理量单位计算，两模型在各自策略下均使用**完整测试段中相同的4751个目标点，即96–4846秒**。流量指标对应这一完整评分范围，不仅是上图选出的960秒。
+```math
+\mathrm{TDI}=\frac{1}{H^2}\sum_{(i,j)\in\pi^\ast}(i-j)^2.
+```
 
-| 通道／预测使用方式 | CTF MSE | PRCTF MSE | MSE降低 |
-|---|---:|---:|---:|
-| 氢气出口流量／96秒直接拼接 | 378.877 (m³/h)² | **288.793 (m³/h)²** | **23.78%** |
-| 仪表空气压力／最短提前24秒、验证加权 | 1.805069 × 10⁻⁶ MPa² | **1.793858 × 10⁻⁶ MPa²** | **0.62%** |
+TDI越小，表示时间错位越弱；它是无量纲指标，不直接表示延迟秒数，也不区分提前与滞后。参考[Le Guen和Thome，NeurIPS 2019](https://papers.nips.cc/paper_files/paper/2019/hash/466accbac9a66b805ba50e42ad715740-Abstract.html)。
 
-示例来自**独立的种子42低通实验**，训练、验证和测试观测均采用截止频率0.05 Hz的二阶因果Butterworth滤波；与论文原始数据三种子主实验及已发布的参考权重分别说明。曲线没有时间平移或额外的融合后平滑。压力曲线混合多个预测提前量，不代表固定提前96秒的精度，其小幅改善也不应解释为该通道直接施加了仪表空气物理方程约束。这些结果说明所列通道和使用策略下存在收益，不代表所有通道均获益。默认单窗口推理接口和预训练权重保持不变。
+| 图中区间／通道 | 预测区间（s） | CTF MSE | PRCTF MSE | MSE降低 | CTF TDI | PRCTF TDI | TDI降低 |
+|---|---|---:|---:|---:|---:|---:|---:|
+| (a) 氢气出口流量 | [96, 192) | 4845.62 | **1236.08** | **74.49%** | 12.3120 | **7.8606** | **36.16%** |
+| (b) 氢侧堆出口温度1 | [1824, 1920) | 0.021868 | **0.002451** | **88.79%** | 14.2852 | **1.1644** | **91.85%** |
+| (c) 氢侧堆出口温度1 | [1920, 2016) | 0.038945 | **0.008597** | **77.92%** | 28.9741 | **3.4002** | **88.26%** |
+| (d) 氢氧分离器液位差 | [192, 288) | 0.501295 | **0.188319** | **62.43%** | 2.7002 | **1.5739** | **41.71%** |
 
+来源：[局部区间指标](results/selected_dynamic_intervals.csv)。降幅按`(CTF误差 − PRCTF误差) / CTF误差 × 100%`计算。
+
+MSE按物理量单位计算：流量为`(m³/h)²`，温度为`°C²`，液位差为`mm²`。降幅为正表示PRCTF误差更低。**在这四个所选区间，MSE降低62.43%–88.79%，TDI降低36.16%–91.85%。** 两个温度区间的TDI分别降低91.85%和88.26%。从曲线可以看到，PRCTF更好地刻画了流量下降、温度上升和液位差回落，但仍存在预测偏差。
+
+这些区间是在查看测试结果后选取的案例，用于解释局部表现，不代表所有动态变化区间均有同等收益。全通道三种子实验支撑整体性能结论，组件对照另行评估物理接口的贡献；不能将这四个区间的全部改善直接归因于方程消息。
+
+**图2：滚动预测的应用展示。** 下图展示PRCTF在**测试段前0–2880 s**的连续输出，不是完整4847点测试集。
+
+<p align="center">
+  <a href="figures/industrial/rolling_prediction_application.pdf"><img src="figures/industrial/rolling_prediction_application.png" alt="三个电解槽通道在测试段0至2880秒的PRCTF滚动预测，经验证误差加权融合和因果低通滤波，不用于模型间对比" width="100%"></a>
+</p>
+
+模型每次读取最新**96 s**观测，预测未来**96 s**，每获得**12 s**新观测后更新。对同一时刻提前1–96 s的重叠预测，采用验证误差确定的通道权重进行融合；该组权重在CTF与PRCTF间共享。融合后的PRCTF序列再经过**二阶因果Butterworth低通滤波，截止频率0.05 Hz、采样频率1 Hz**，以抑制高频抖动。滤波仅使用当前和过去的预测值。灰色与黄色框用于定位图1中(a)–(d)对应的历史与预测区间，不表示滚动模型只使用这些灰框内的观测。
+
+图2用于展示滚动更新与后处理下的连续预测效果，**不用于证明优于CTF，也不代表每个点都提前96 s预测**。上表指标仅属于图1的单次预测，不能作为这条平滑曲线的指标。
+
+*两张图均来自独立的种子42低通实验：训练、验证和测试观测已采用同一因果0.05 Hz Butterworth滤波。图1“无输出滤波”是指预测结果未再额外滤波。它们与原始数据三种子主实验及已发布的参考权重分别说明；本次没有修改模型代码或权重。*
 
 **附件——全56通道真值与PRCTF预测：** [查看／下载56页PDF](figures/industrial/all_56_channels_truth_PRCTF_full_test.pdf)。每页一个通道，展示完整4847点滤波测试段，蓝色为滤波真值，珊瑚红色为PRCTF预测。附件沿用较早的**每24秒更新、验证误差加权融合**策略：输入96秒历史、预测96步，对提前1–96秒的重叠预测按各通道的单调验证误差倒数权重融合。它与上面两个示例图采用不同的展示策略，本附件不绘制CTF曲线。
 
@@ -519,7 +541,8 @@ python scripts/train_public.py --dataset tep --kind Physics --seed 42 --device c
 | 图3：模型总体结构 | [查看](figures/architecture/model_architecture.png) | [下载](figures/architecture/model_architecture.pdf) |
 | 图4：拓扑与注意力映射 | [查看](figures/architecture/topology_attention.png) | [下载](figures/architecture/topology_attention.pdf) |
 | 图5：方程消息流程 | [查看](figures/architecture/physics_message.png) | [下载](figures/architecture/physics_message.pdf) |
-| 工业示例：流量直接拼接与压力最短提前量图C | [查看](figures/industrial/lowpass_test_predictions.png) | [下载](figures/industrial/lowpass_test_predictions.pdf) |
+| 动态区间：CTF与PRCTF的单次96 s预测 | [查看](figures/industrial/selected_dynamic_intervals.png) | [下载](figures/industrial/selected_dynamic_intervals.pdf) |
+| PRCTF滚动预测应用，测试段0–2880 s | [查看](figures/industrial/rolling_prediction_application.png) | [下载](figures/industrial/rolling_prediction_application.pdf) |
 | 氢气出口流量：局部与完整测试段 | 不适用 | [下载](figures/industrial/flow_block96_detail_and_full.pdf) |
 | 全56通道真值与PRCTF，24秒更新 | 不适用 | [下载PDF](figures/industrial/all_56_channels_truth_PRCTF_full_test.pdf) |
 | 硬件：电解槽与温度电压二合一探头 | [查看](figures/hardware/电解槽测量图.png) | 不适用 |

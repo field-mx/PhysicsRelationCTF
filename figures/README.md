@@ -1,42 +1,48 @@
 # Finished figure copies
 
-Only author-approved finished figures are exported here. The original paper/
-directory, manuscripts, references, reviewer material, draft images, QA files,
-and industrial source CSVs are not included.
+Only author-approved finished figures are exported here. Manuscripts, reviewer
+material, draft images, QA files and industrial source arrays are not included.
 
-- `architecture/`: overall model, topology-to-attention mapping, equation-message
-  construction. PNG and PDF are byte-identical copies of their selected source.
-- `topology/`: Chinese/English directed industrial topology and its attention
-  mappings. They encode prior relationships, not inferred causal certainty.
-- `industrial/raw_signal_overview.png`: the specifically authorized 原始信号.PNG.
-  It is a qualitative overview; units and labels are preserved rather than
-  silently corrected or reconstructed from unavailable numerical data.
-- `industrial/lowpass_test_predictions.*`: two author-approved channel/policy
-  illustrations from the separate seed42 causal-low-pass experiment. Panel (a)
-  shows hydrogen outlet flow FT010304 over elapsed0–960 s, directly stitching
-  complete96-second forecasts at stride96. Panel (b) is exactly the weighted24
-  curves of panel C in the matched-minimum-lead pressure comparison: PT010003,
-  stride12, leads24–96 s, each model's inverse validation-MSE weights. It is
-  not the former equal-weight mean12 pressure panel. All4847 pressure
-  observations are displayed; the first96 s are shaded fusion warm-up.
-  Both full-region MSE comparisons use the same4751 targets (elapsed96–4846 s):
-  flow23.78% lower and pressure0.62% lower for PRCTF. Flow's score is not just
-  the plotted960-second interval. No curve shifts or post-fusion smoothing.
-- `industrial/flow_block96_detail_and_full.pdf`: the flow policy's selected
-  first960 seconds and full4847-point test timeline, providing context for
-  the showcase. These figures are distinct from the raw-data three-seed
-  paper benchmark and the released reference checkpoints. Old illustrations
-  remain in Git history; source experiments are unchanged.
-- `industrial/all_56_channels_truth_PRCTF_full_test.pdf`: the approved56-page
-  attachment, one channel per page, all4847 filtered test observations and
-  unchanged PRCTF curves. The separate seed42 policy updates every24 seconds
-  and fuses lead1–96-second forecasts with per-channel shared monotone inverse
-  validation-error weights. CTF is omitted only from the drawing, not replaced
-  or rerun; the original plot limits and full timeline are retained. This is
-  neither the direct96-second flow policy nor the lead24 matched-pressure
-  policy of the two-channel showcase.
+- `architecture/`: model overview, topology-to-attention mapping and physical
+  message construction; unchanged in this update.
+- `topology/`: directed industrial topology and attention mappings, expressing
+  prior relationships rather than identified causal effects; unchanged.
+- `industrial/raw_signal_overview.png`: the approved original-signal overview;
+  unchanged.
+- `industrial/selected_dynamic_intervals.{png,pdf}`: Figure 1 in the README.
+  Byte-identical copies of the author's selected 2-by-2 illustration: four
+  single-origin 96-second forecasts across three channels, each preceded by
+  its complete 96-second observed history. CTF and PRCTF have identical inputs;
+  there is no within-horizon update, overlap fusion, time shift or extra output
+  smoothing. Cases (a)-(d) are selected post hoc from the test segment, not an
+  event-wide benchmark or independently labeled operating-regime transitions.
+  Local MSE reductions are 62.43-88.79%; TDI reductions are 36.16-91.85%.
+- `industrial/rolling_prediction_application.{png,pdf}`: Figure 2 in the README.
+  PRCTF-only application illustration over test elapsed 0-2880 seconds (2881
+  observations), not the whole 4847-point test. History/horizon are 96/96 seconds;
+  updates occur every 12 seconds. All lead-1-96-second forecasts are combined
+  using inverse isotonic validation-MSE weights shared by the paired models.
+  The PRCTF fused output receives second-order causal Butterworth filtering,
+  cutoff 0.05 Hz at 1 Hz sampling, initialized from the first prediction.
+  Gray/yellow boxes locate the Figure 1 examples; they do not restrict the
+  observations available to the rolling model. No comparative claim is made
+  from this postprocessed PRCTF-only figure. Its legacy source filename says
+  "validation", but the figure actually shows a TEST prefix.
+- Both new figures use the separate seed-42 low-pass experiment, whose training,
+  validation and test observations were already causally filtered at 0.05 Hz.
+  They are separate from the raw-data three-seed paper benchmark and released
+  reference checkpoints. The local table applies only to Figure 1.
+- `industrial/all_56_channels_truth_PRCTF_full_test.pdf`: UNCHANGED approved
+  56-page attachment, one channel per page, all 4847 filtered test observations.
+  It uses the earlier 24-second rolling updates and shared monotone inverse
+  validation-error weighting over leads 1-96 seconds, without additional output
+  filtering. This attachment has a different display policy from Figure 2.
+- `industrial/lowpass_test_predictions.*` and
+  `industrial/flow_block96_detail_and_full.pdf`: older flow/pressure illustrations
+  retained as historical assets; replaced in the README showcase, not deleted.
+- `hardware/`: previously approved acquisition-platform photographs; unchanged.
 
-Exact file provenance and hashes are in `manifests/figure_sources.json`.
-These assets should be matched to the final typeset manuscript before reuse;
-the author-supplied latest manuscript's renamed figure files were not present
-in its folder, so filename similarity alone is not claimed as typeset identity.
+Exact finished-asset sources and hashes are in `manifests/figure_sources.json`.
+Only the selected finished images and local aggregate metric table are added;
+no industrial time-series arrays, manuscript files or new model weights are
+published in this update.

@@ -327,24 +327,46 @@ Sources: [per-seed methods](results/method_comparison_per_seed.csv) and [mean/st
 
 ### 4.5 Industrial prediction examples
 
+**Figure 1: single-origin forecasts during selected dynamic changes.** Electrolyzer monitoring records contain extended relatively steady portions, where the two models can produce similar forecasts. Aggregate MSE alone does not describe their behavior during individual changes, so we also examine four selected 96 s intervals from three channels. The records have no operating-state labels; these are observed signal changes, not independently verified operating-regime switches.
+
 <p align="center">
-  <a href="figures/industrial/lowpass_test_predictions.pdf"><img src="figures/industrial/lowpass_test_predictions.png?v=flow96-pressure-weighted24-20261110" alt="CTF versus PRCTF: hydrogen outlet flow with direct 96-second block forecasts, and instrument-air header pressure with validation-weighted forecasts at a minimum 24-second lead" width="100%"></a>
+  <a href="figures/industrial/selected_dynamic_intervals.pdf"><img src="figures/industrial/selected_dynamic_intervals.png" alt="Four selected single-origin 96-second forecast comparisons across three electrolyzer channels; ground truth in blue, PRCTF in coral and CTF in gray" width="100%"></a>
 </p>
 
-**PRCTF achieves lower MSE than CTF in both displayed channel/policy examples.** In the hydrogen-flow transition, it reduces the sustained high-flow overprediction seen in CTF. The two panels deliberately use different forecast-use policies:
+Each panel shows **96 s of observed history followed by one complete 96 s forecast**, with the same input history for CTF and PRCTF. The forecast is issued once and is not updated within that horizon; no overlap averaging, curve shifting or additional output filtering is applied. Gray shading marks the observed history.
 
-- **(a) Hydrogen outlet flow, FT010304:** input 96 s of observed history, forecast the next 96 s, then update after 96 s. Retain and concatenate all 96 outputs without overlap averaging. The panel shows the selected first **960 s**; the [detail-and-full-test figure](figures/industrial/flow_block96_detail_and_full.pdf) also shows the complete timeline.
-- **(b) Instrument-air header field pressure, PT010003:** the exact curves from **panel C of the matched-minimum-lead comparison**. Update every **12 s**, retain only forecasts with leads **24–96 s**, and fuse overlaps using each model's inverse validation-MSE weights. This is the validation-weighted policy, not equal-weight averaging. The panel shows all **4847 test observations**; shading marks the first 96 s of fusion warm-up.
+To complement MSE, we use the **Temporal Distortion Index (TDI)** to evaluate temporal alignment. Let `pi*` be the optimal dynamic time warping (DTW) path under squared-Euclidean cost, `i` and `j` the matched prediction and observation indices, and `H = 96`:
 
-The following physical-unit errors use the same **4751 full-test targets, elapsed 96–4846 s**, for both models within each policy. Flow scores refer to that full region, not just the selected 960 s shown in panel (a).
+```math
+\mathrm{TDI}=\frac{1}{H^2}\sum_{(i,j)\in\pi^\ast}(i-j)^2.
+```
 
-| Channel / forecast-use policy | CTF MSE | PRCTF MSE | MSE reduction |
-|---|---:|---:|---:|
-| Hydrogen outlet flow / direct 96 s blocks | 378.877 (m³/h)² | **288.793 (m³/h)²** | **23.78%** |
-| Instrument-air pressure / validation-weighted, lead ≥24 s | 1.805069 × 10⁻⁶ MPa² | **1.793858 × 10⁻⁶ MPa²** | **0.62%** |
+Lower TDI indicates less temporal distortion; it is dimensionless and does not directly give a delay in seconds or distinguish early from late predictions. See [Le Guen and Thome, NeurIPS 2019](https://papers.nips.cc/paper_files/paper/2019/hash/466accbac9a66b805ba50e42ad715740-Abstract.html).
 
-These illustrations come from a **separate seed-42 low-pass experiment**, with a second-order causal Butterworth filter at 0.05 Hz applied to Train/Validation/Test observations. They are distinct from the original-data three-seed paper benchmark and the released reference checkpoints. No curve shifts or extra post-fusion smoothing are applied. Pressure combines multiple forecast leads and does not measure fixed-96-second-ahead accuracy; its modest improvement should not be interpreted as a direct instrument-air physical-equation effect. The examples demonstrate gains for these channels and policies, not improvement on every channel. The default single-window inference API and pretrained weights are unchanged.
+| Panel / channel | Forecast interval (s) | CTF MSE | PRCTF MSE | MSE reduction | CTF TDI | PRCTF TDI | TDI reduction |
+|---|---|---:|---:|---:|---:|---:|---:|
+| (a) Hydrogen outlet flow | [96, 192) | 4845.62 | **1236.08** | **74.49%** | 12.3120 | **7.8606** | **36.16%** |
+| (b) Hydrogen-side stack outlet temperature 1 | [1824, 1920) | 0.021868 | **0.002451** | **88.79%** | 14.2852 | **1.1644** | **91.85%** |
+| (c) Hydrogen-side stack outlet temperature 1 | [1920, 2016) | 0.038945 | **0.008597** | **77.92%** | 28.9741 | **3.4002** | **88.26%** |
+| (d) Hydrogen-minus-oxygen separator level | [192, 288) | 0.501295 | **0.188319** | **62.43%** | 2.7002 | **1.5739** | **41.71%** |
 
+Source: [local interval metrics](results/selected_dynamic_intervals.csv). Reduction is `(CTF error − PRCTF error) / CTF error × 100%`.
+
+MSE uses physical units: `(m³/h)²` for flow, `°C²` for temperature and `mm²` for level difference. A positive reduction means lower PRCTF error. **Across these four selected intervals, MSE decreases by 62.43–88.79% and TDI by 36.16–91.85%.** The temperature cases show TDI reductions of 91.85% and 88.26%. Visually, PRCTF better follows the flow decline, the temperature increases and the level-difference decay, although forecast errors remain.
+
+These intervals were selected after inspecting test results and illustrate local behavior, rather than an event-wide benchmark. The all-channel, three-seed results above establish aggregate performance; the component comparisons separately assess the physical interfaces. The four local gains should not be attributed entirely to equation messages or presented as improvement on every dynamic event.
+
+**Figure 2: rolling prediction as an application example.** This figure displays PRCTF and observations over **elapsed 0–2880 s of the test segment**, not the entire 4847-point test set.
+
+<p align="center">
+  <a href="figures/industrial/rolling_prediction_application.pdf"><img src="figures/industrial/rolling_prediction_application.png" alt="PRCTF-only continuous rolling prediction for three electrolyzer channels over test seconds 0 to 2880; validation-weighted overlapping forecasts with causal output low-pass filtering" width="100%"></a>
+</p>
+
+PRCTF reads the latest **96 s** of observations, forecasts the next **96 s**, and updates every **12 s**. All lead-1–96 s predictions covering the same timestamp are fused using per-channel weights determined from validation errors, shared across CTF and PRCTF. The fused PRCTF trajectory is then passed through a **second-order causal Butterworth low-pass filter at 0.05 Hz (sampling rate 1 Hz)** to suppress high-frequency fluctuations. The filter uses past/current predictions only. Gray and yellow boxes locate the history and forecast intervals corresponding to panels (a)–(d) of Figure 1; the rolling model continues to receive new observations outside those boxes.
+
+Figure 2 demonstrates continuous output under rolling updates and postprocessing; **it is not used to claim superiority over CTF or fixed-96-second-ahead accuracy**. The local metrics above belong to Figure 1 and are not scores for this smoothed trajectory.
+
+*Both figures come from the separate seed-42 low-pass experiment: Train/Validation/Test observations were already preprocessed with the same causal 0.05 Hz Butterworth filter. “No output filtering” in Figure 1 means no additional filtering of its predictions. These illustrations are distinct from the original-data three-seed benchmark and released reference checkpoints; model code and weights are unchanged.*
 
 **Attachment — all 56 channels, observations and PRCTF only:** [View / download the 56-page PDF](figures/industrial/all_56_channels_truth_PRCTF_full_test.pdf). Each page shows one channel over the complete 4847-point filtered test segment: blue for filtered observations and coral for PRCTF. This attachment uses the earlier **24 s update, validation-weighted overlap** policy: 96 s of history, 96-step forecasts, and leads 1–96 s, with per-channel monotone inverse-validation-error weights. It is a separate display policy from both examples above; CTF curves are intentionally omitted.
 
@@ -519,7 +541,8 @@ The table links released model figures and the accompanying engineering-platform
 | Fig. 3: model overview | [View](figures/architecture/model_architecture.png) | [Download](figures/architecture/model_architecture.pdf) |
 | Fig. 4: topology-to-attention mapping | [View](figures/architecture/topology_attention.png) | [Download](figures/architecture/topology_attention.pdf) |
 | Fig. 5: equation-message pipeline | [View](figures/architecture/physics_message.png) | [Download](figures/architecture/physics_message.pdf) |
-| Industrial examples: flow blocks and matched-lead pressure panel C | [View](figures/industrial/lowpass_test_predictions.png) | [Download](figures/industrial/lowpass_test_predictions.pdf) |
+| Selected dynamic intervals: CTF versus PRCTF, single-origin 96 s forecasts | [View](figures/industrial/selected_dynamic_intervals.png) | [Download](figures/industrial/selected_dynamic_intervals.pdf) |
+| PRCTF rolling prediction application, elapsed 0–2880 s | [View](figures/industrial/rolling_prediction_application.png) | [Download](figures/industrial/rolling_prediction_application.pdf) |
 | Hydrogen outlet flow: detail and full test | Not applicable | [Download](figures/industrial/flow_block96_detail_and_full.pdf) |
 | All 56 channels: observations and PRCTF, stride24 | Not applicable | [Download PDF](figures/industrial/all_56_channels_truth_PRCTF_full_test.pdf) |
 | Hardware: electrolyzer and temperature-voltage probes | [View](figures/hardware/电解槽测量图.png) | Not applicable |

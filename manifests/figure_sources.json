@@ -250,5 +250,179 @@
       "new_inference": false,
       "raw_observation_arrays_redistributed": false
     }
+  },
+  {
+    "source": "PhysicsRelationCTF/预测策略/PRCTF_CTF_four_selected_intervals.png",
+    "destination": "figures/industrial/selected_dynamic_intervals.png",
+    "source_sha256": "81faf4aabb86b220f01e15c605ab3068a975d5856edfeb0288fe5c8865c0e690",
+    "exported_sha256": "81faf4aabb86b220f01e15c605ab3068a975d5856edfeb0288fe5c8865c0e690",
+    "transformation": "none; byte-identical author-selected finished figure",
+    "display_protocol": {
+      "seed": 42,
+      "input_seconds": 96,
+      "output_seconds": 96,
+      "split": "test",
+      "separate_from_raw_data_three_seed_benchmark": true,
+      "observations_preprocessed": "second-order causal Butterworth, fs=1Hz, cutoff=0.05Hz",
+      "raw_observation_arrays_redistributed": false,
+      "new_training": false,
+      "new_inference": false,
+      "role": "selected single-origin forecast comparison",
+      "channels": 3,
+      "cases": 4,
+      "output_postprocessing": "none",
+      "within_horizon_updates": false,
+      "overlap_fusion": false,
+      "selection": "post hoc illustrative test intervals",
+      "operating_state_labels_available": false,
+      "forecast_intervals": [
+        {
+          "panel": "a",
+          "channel": "FT010304",
+          "start_s": 96,
+          "end_exclusive_s": 192
+        },
+        {
+          "panel": "b",
+          "channel": "TT010403",
+          "start_s": 1824,
+          "end_exclusive_s": 1920
+        },
+        {
+          "panel": "c",
+          "channel": "TT010403",
+          "start_s": 1920,
+          "end_exclusive_s": 2016
+        },
+        {
+          "panel": "d",
+          "channel": "PIC010306_PV",
+          "start_s": 192,
+          "end_exclusive_s": 288
+        }
+      ]
+    }
+  },
+  {
+    "source": "PhysicsRelationCTF/预测策略/PRCTF_CTF_four_selected_intervals.pdf",
+    "destination": "figures/industrial/selected_dynamic_intervals.pdf",
+    "source_sha256": "f8d02b04d4272c67473ff3469bf696fe87b88ea0cd64884d05ac8c0b8f6c6e7d",
+    "exported_sha256": "f8d02b04d4272c67473ff3469bf696fe87b88ea0cd64884d05ac8c0b8f6c6e7d",
+    "transformation": "none; byte-identical author-selected finished figure",
+    "display_protocol": {
+      "seed": 42,
+      "input_seconds": 96,
+      "output_seconds": 96,
+      "split": "test",
+      "separate_from_raw_data_three_seed_benchmark": true,
+      "observations_preprocessed": "second-order causal Butterworth, fs=1Hz, cutoff=0.05Hz",
+      "raw_observation_arrays_redistributed": false,
+      "new_training": false,
+      "new_inference": false,
+      "role": "selected single-origin forecast comparison",
+      "channels": 3,
+      "cases": 4,
+      "output_postprocessing": "none",
+      "within_horizon_updates": false,
+      "overlap_fusion": false,
+      "selection": "post hoc illustrative test intervals",
+      "operating_state_labels_available": false,
+      "forecast_intervals": [
+        {
+          "panel": "a",
+          "channel": "FT010304",
+          "start_s": 96,
+          "end_exclusive_s": 192
+        },
+        {
+          "panel": "b",
+          "channel": "TT010403",
+          "start_s": 1824,
+          "end_exclusive_s": 1920
+        },
+        {
+          "panel": "c",
+          "channel": "TT010403",
+          "start_s": 1920,
+          "end_exclusive_s": 2016
+        },
+        {
+          "panel": "d",
+          "channel": "PIC010306_PV",
+          "start_s": 192,
+          "end_exclusive_s": 288
+        }
+      ]
+    }
+  },
+  {
+    "source": "PhysicsRelationCTF/预测策略/validation_three_strategies_20261112/four_cases_full_validation.png",
+    "destination": "figures/industrial/rolling_prediction_application.png",
+    "source_sha256": "e326e888b5b4eb996784175fb520ab762181b0b7cd579b5fb1f06a9e0f1578df",
+    "exported_sha256": "e326e888b5b4eb996784175fb520ab762181b0b7cd579b5fb1f06a9e0f1578df",
+    "transformation": "none; byte-identical author-selected finished figure",
+    "display_protocol": {
+      "seed": 42,
+      "input_seconds": 96,
+      "output_seconds": 96,
+      "split": "test",
+      "separate_from_raw_data_three_seed_benchmark": true,
+      "observations_preprocessed": "second-order causal Butterworth, fs=1Hz, cutoff=0.05Hz",
+      "raw_observation_arrays_redistributed": false,
+      "new_training": false,
+      "new_inference": false,
+      "role": "PRCTF-only rolling application illustration; no comparative claim",
+      "channels": 3,
+      "displayed_elapsed_seconds": [
+        0,
+        2880
+      ],
+      "displayed_points": 2881,
+      "update_stride_seconds": 12,
+      "lead_range_seconds": [
+        1,
+        96
+      ],
+      "fusion": "shared per-channel inverse isotonic validation-MSE weights",
+      "output_postprocessing": "second-order causal Butterworth, fs=1Hz, cutoff=0.05Hz; initialized from first prediction",
+      "legacy_source_filename_mentions_validation": true,
+      "full_test_observations": 4847,
+      "highlighted_intervals": "same a-d cases as selected_dynamic_intervals, not rolling input boundaries"
+    }
+  },
+  {
+    "source": "PhysicsRelationCTF/预测策略/validation_three_strategies_20261112/four_cases_full_validation.pdf",
+    "destination": "figures/industrial/rolling_prediction_application.pdf",
+    "source_sha256": "f5ccf6ec2807ef1b06d824e66d01594f993bfce18e6c1717725f778725979f2e",
+    "exported_sha256": "f5ccf6ec2807ef1b06d824e66d01594f993bfce18e6c1717725f778725979f2e",
+    "transformation": "none; byte-identical author-selected finished figure",
+    "display_protocol": {
+      "seed": 42,
+      "input_seconds": 96,
+      "output_seconds": 96,
+      "split": "test",
+      "separate_from_raw_data_three_seed_benchmark": true,
+      "observations_preprocessed": "second-order causal Butterworth, fs=1Hz, cutoff=0.05Hz",
+      "raw_observation_arrays_redistributed": false,
+      "new_training": false,
+      "new_inference": false,
+      "role": "PRCTF-only rolling application illustration; no comparative claim",
+      "channels": 3,
+      "displayed_elapsed_seconds": [
+        0,
+        2880
+      ],
+      "displayed_points": 2881,
+      "update_stride_seconds": 12,
+      "lead_range_seconds": [
+        1,
+        96
+      ],
+      "fusion": "shared per-channel inverse isotonic validation-MSE weights",
+      "output_postprocessing": "second-order causal Butterworth, fs=1Hz, cutoff=0.05Hz; initialized from first prediction",
+      "legacy_source_filename_mentions_validation": true,
+      "full_test_observations": 4847,
+      "highlighted_intervals": "same a-d cases as selected_dynamic_intervals, not rolling input boundaries"
+    }
   }
 ]
