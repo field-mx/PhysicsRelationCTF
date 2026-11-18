@@ -368,7 +368,7 @@ MSE按物理量单位计算：流量为`(m³/h)²`，温度为`°C²`，液位�
 
 *两张图均来自独立的种子42低通实验：训练、验证和测试观测已采用同一因果0.05 Hz Butterworth滤波。图1“无输出滤波”是指预测结果未再额外滤波。它们与原始数据三种子主实验及已发布的参考权重分别说明；本次没有修改模型代码或权重。*
 
-**附件——全56通道真值与PRCTF预测：** [查看／下载56页PDF](figures/industrial/all_56_channels_truth_PRCTF_full_test.pdf)。每页一个通道，展示完整4847点滤波测试段，蓝色为滤波真值，珊瑚红色为PRCTF预测。附件沿用较早的**每24秒更新、验证误差加权融合**策略：输入96秒历史、预测96步，对提前1–96秒的重叠预测按各通道的单调验证误差倒数权重融合。它与上面两个示例图采用不同的展示策略，本附件不绘制CTF曲线。
+**附件——全56通道真值与PRCTF预测：** [查看／下载更新后的56页PDF](figures/industrial/all_56_channels_truth_PRCTF_full_test.pdf)。每页保留完整**4847个滤波测试观测点（0–4846 s）**。附件现采用**12 s步长滚动预测**，每次输入96 s、预测未来96步；对提前1–96 s的重叠预测按各通道共享的单调验证误差倒数权重融合，再进行**二阶因果Butterworth输出低通滤波（截止0.05 Hz，采样1 Hz）**。蓝色为滤波实测参考值，珊瑚红为后处理后的PRCTF预测。该策略与图2的无缺失滚动策略一致，此处扩展至全部通道和完整测试段。**本附件不额外制造观测缺失**，各通道短时缺失实验单独保留；它用于展示连续预测效果，不代表固定提前96 s的精度，也不用于CTF对比。
 
 ### 4.6 保留完整历史证据
 
@@ -544,7 +544,7 @@ python scripts/train_public.py --dataset tep --kind Physics --seed 42 --device c
 | 动态区间：CTF与PRCTF的单次96 s预测 | [查看](figures/industrial/selected_dynamic_intervals.png) | [下载](figures/industrial/selected_dynamic_intervals.pdf) |
 | PRCTF滚动预测应用，测试段0–2880 s | [查看](figures/industrial/rolling_prediction_application.png) | [下载](figures/industrial/rolling_prediction_application.pdf) |
 | 氢气出口流量：局部与完整测试段 | 不适用 | [下载](figures/industrial/flow_block96_detail_and_full.pdf) |
-| 全56通道真值与PRCTF，24秒更新 | 不适用 | [下载PDF](figures/industrial/all_56_channels_truth_PRCTF_full_test.pdf) |
+| 全56通道真值与PRCTF，12秒更新＋低通滤波 | 不适用 | [下载PDF](figures/industrial/all_56_channels_truth_PRCTF_full_test.pdf) |
 | 硬件：电解槽与温度电压二合一探头 | [查看](figures/hardware/电解槽测量图.png) | 不适用 |
 | 硬件：自研数据采集箱 | [查看](figures/hardware/电解槽测量箱.png) | 不适用 |
 | 软件：计算机连接与多通道监控 | [查看](figures/hardware/软硬件结合.png) | 不适用 |

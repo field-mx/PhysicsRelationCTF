@@ -368,7 +368,7 @@ Figure 2 demonstrates continuous output under rolling updates and postprocessing
 
 *Both figures come from the separate seed-42 low-pass experiment: Train/Validation/Test observations were already preprocessed with the same causal 0.05 Hz Butterworth filter. “No output filtering” in Figure 1 means no additional filtering of its predictions. These illustrations are distinct from the original-data three-seed benchmark and released reference checkpoints; model code and weights are unchanged.*
 
-**Attachment — all 56 channels, observations and PRCTF only:** [View / download the 56-page PDF](figures/industrial/all_56_channels_truth_PRCTF_full_test.pdf). Each page shows one channel over the complete 4847-point filtered test segment: blue for filtered observations and coral for PRCTF. This attachment uses the earlier **24 s update, validation-weighted overlap** policy: 96 s of history, 96-step forecasts, and leads 1–96 s, with per-channel monotone inverse-validation-error weights. It is a separate display policy from both examples above; CTF curves are intentionally omitted.
+**Attachment — all 56 channels, observations and PRCTF only:** [View / download the updated 56-page PDF](figures/industrial/all_56_channels_truth_PRCTF_full_test.pdf). Each page retains all **4847 filtered test observations (elapsed 0–4846 s)**. The attachment now uses **12 s rolling updates**, 96 s of history and 96-step forecasts. All lead-1–96 s outputs covering a timestamp are combined using shared per-channel inverse-isotonic-validation-error weights, followed by **second-order causal Butterworth output low-pass filtering (0.05 Hz cutoff, 1 Hz sampling)**. Blue denotes filtered observations; coral denotes postprocessed PRCTF. This is the same no-gap rolling policy as Figure 2, extended to all channels and the complete test timeline. **No artificial observation gaps are introduced in this attachment**; channel-specific dropout experiments are separate. It illustrates continuous forecasting, not fixed-96-second-ahead accuracy or a CTF comparison.
 
 ### 4.6 Complete historical evidence remains available
 
@@ -544,7 +544,7 @@ The table links released model figures and the accompanying engineering-platform
 | Selected dynamic intervals: CTF versus PRCTF, single-origin 96 s forecasts | [View](figures/industrial/selected_dynamic_intervals.png) | [Download](figures/industrial/selected_dynamic_intervals.pdf) |
 | PRCTF rolling prediction application, elapsed 0–2880 s | [View](figures/industrial/rolling_prediction_application.png) | [Download](figures/industrial/rolling_prediction_application.pdf) |
 | Hydrogen outlet flow: detail and full test | Not applicable | [Download](figures/industrial/flow_block96_detail_and_full.pdf) |
-| All 56 channels: observations and PRCTF, stride24 | Not applicable | [Download PDF](figures/industrial/all_56_channels_truth_PRCTF_full_test.pdf) |
+| All 56 channels: observations and PRCTF, stride12 + low-pass | Not applicable | [Download PDF](figures/industrial/all_56_channels_truth_PRCTF_full_test.pdf) |
 | Hardware: electrolyzer and temperature-voltage probes | [View](figures/hardware/电解槽测量图.png) | Not applicable |
 | Hardware: in-house data acquisition box | [View](figures/hardware/电解槽测量箱.png) | Not applicable |
 | Software: computer-connected multichannel monitoring | [View](figures/hardware/软硬件结合.png) | Not applicable |

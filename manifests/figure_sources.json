@@ -224,31 +224,74 @@
     "transformation": "none; byte-identical approved full-context figure"
   },
   {
-    "source": "PhysicsRelationCTF/paper/eaai_draft/review/section_4_2/rolling_all_channels_stride24_20261109/all_56_channels_truth_PRCTF_full_test.pdf",
+    "source": "PhysicsRelationCTF/预测策略/rolling_all_channels_stride12_lowpass_20261118/all_56_channels_truth_PRCTF_stride12_lowpass_full_test.pdf",
     "destination": "figures/industrial/all_56_channels_truth_PRCTF_full_test.pdf",
-    "source_sha256": "3f9eee2c153b2de7053f751ab5635584f9493e2ca69a5684a66a92b3522666c3",
-    "exported_sha256": "3f9eee2c153b2de7053f751ab5635584f9493e2ca69a5684a66a92b3522666c3",
-    "transformation": "none; byte-identical approved56-page PDF",
+    "source_sha256": "e2f5dff00f221388d422d9ac284da726a604fc3eb013a1f6ac80a9b325eced04",
+    "exported_sha256": "e2f5dff00f221388d422d9ac284da726a604fc3eb013a1f6ac80a9b325eced04",
+    "transformation": "none; byte-identical approved56-page stride12 and causal output-lowpass attachment",
+    "updated_date": "2026-11-18",
+    "previous_version": {
+      "source": "PhysicsRelationCTF/paper/eaai_draft/review/section_4_2/rolling_all_channels_stride24_20261109/all_56_channels_truth_PRCTF_full_test.pdf",
+      "destination": "figures/industrial/all_56_channels_truth_PRCTF_full_test.pdf",
+      "source_sha256": "3f9eee2c153b2de7053f751ab5635584f9493e2ca69a5684a66a92b3522666c3",
+      "exported_sha256": "3f9eee2c153b2de7053f751ab5635584f9493e2ca69a5684a66a92b3522666c3",
+      "transformation": "none; byte-identical approved56-page PDF",
+      "display_protocol": {
+        "seed": 42,
+        "channels": 56,
+        "pages": 56,
+        "points_per_channel": 4847,
+        "drawn_curves": [
+          "Filtered observation",
+          "PRCTF"
+        ],
+        "input_length": 96,
+        "output_length": 96,
+        "update_stride_seconds": 24,
+        "lead_range_seconds": [
+          1,
+          96
+        ],
+        "fusion": "per-channel shared inverse isotonic validation MSE; non-increasing weights with lead",
+        "new_training": false,
+        "new_inference": false,
+        "raw_observation_arrays_redistributed": false
+      }
+    },
     "display_protocol": {
       "seed": 42,
       "channels": 56,
       "pages": 56,
       "points_per_channel": 4847,
-      "drawn_curves": [
-        "Filtered observation",
-        "PRCTF"
+      "elapsed_seconds": [
+        0,
+        4846
       ],
       "input_length": 96,
       "output_length": 96,
-      "update_stride_seconds": 24,
+      "update_stride_seconds": 12,
       "lead_range_seconds": [
         1,
         96
       ],
-      "fusion": "per-channel shared inverse isotonic validation MSE; non-increasing weights with lead",
+      "fusion": "shared per-channel inverse isotonic pooled-validation MSE",
+      "output_filter": {
+        "order": 2,
+        "cutoff_hz": 0.05,
+        "sample_hz": 1,
+        "causal": true,
+        "initialization": "own first prediction"
+      },
+      "plotted_curves": [
+        "Filtered observation",
+        "PRCTF (rolling + low-pass)"
+      ],
+      "artificial_missing_data": false,
+      "separate_from_channel_specific_dropout": true,
       "new_training": false,
       "new_inference": false,
-      "raw_observation_arrays_redistributed": false
+      "raw_observation_arrays_redistributed": false,
+      "three_existing_channels_match_previous_no_gap_plot_exactly": true
     }
   },
   {
