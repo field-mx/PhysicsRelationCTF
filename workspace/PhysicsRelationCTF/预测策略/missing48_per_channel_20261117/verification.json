@@ -1,0 +1,78 @@
+{
+  "scenarios": [
+    {
+      "model": "CTF",
+      "scenario": "FT010304",
+      "missing_cells": 48,
+      "rerun_windows": 11,
+      "cache_replay_error": 3.0994415283203125e-06,
+      "other55_channels_and_all_nonmissing_cells_unchanged": true,
+      "hidden_value_sentinel_invariance": true,
+      "model_weights_unchanged": true
+    },
+    {
+      "model": "CTF",
+      "scenario": "TT010403",
+      "missing_cells": 96,
+      "rerun_windows": 19,
+      "cache_replay_error": 3.0994415283203125e-06,
+      "other55_channels_and_all_nonmissing_cells_unchanged": true,
+      "hidden_value_sentinel_invariance": true,
+      "model_weights_unchanged": true
+    },
+    {
+      "model": "CTF",
+      "scenario": "PIC010306_PV",
+      "missing_cells": 48,
+      "rerun_windows": 11,
+      "cache_replay_error": 3.0994415283203125e-06,
+      "other55_channels_and_all_nonmissing_cells_unchanged": true,
+      "hidden_value_sentinel_invariance": true,
+      "model_weights_unchanged": true
+    },
+    {
+      "model": "PRCTF",
+      "scenario": "FT010304",
+      "missing_cells": 48,
+      "rerun_windows": 11,
+      "cache_replay_error": 3.4570693969726562e-06,
+      "other55_channels_and_all_nonmissing_cells_unchanged": true,
+      "hidden_value_sentinel_invariance": true,
+      "model_weights_unchanged": true
+    },
+    {
+      "model": "PRCTF",
+      "scenario": "TT010403",
+      "missing_cells": 96,
+      "rerun_windows": 19,
+      "cache_replay_error": 3.4570693969726562e-06,
+      "other55_channels_and_all_nonmissing_cells_unchanged": true,
+      "hidden_value_sentinel_invariance": true,
+      "model_weights_unchanged": true
+    },
+    {
+      "model": "PRCTF",
+      "scenario": "PIC010306_PV",
+      "missing_cells": 48,
+      "rerun_windows": 11,
+      "cache_replay_error": 3.4570693969726562e-06,
+      "other55_channels_and_all_nonmissing_cells_unchanged": true,
+      "hidden_value_sentinel_invariance": true,
+      "model_weights_unchanged": true
+    }
+  ],
+  "original_sources_unchanged": true,
+  "original_figures_unchanged": true,
+  "prior_joint_dropout_experiment_unchanged": true,
+  "missing_points_per_scenario": [
+    48,
+    96,
+    48
+  ],
+  "total_hidden_cells_across_three_scenarios": 192,
+  "no_gap_matches_original_figure_exactly": true,
+  "causal_filter_chunk_equivalence": true,
+  "independent_scenarios_not_joint_telemetry": true,
+  "new_training": false,
+  "new_recursive_inference": true
+}

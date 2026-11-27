@@ -1,0 +1,48 @@
+{
+  "scope": "PRCTF.pdf Tables6–10 only",
+  "input_sources": {
+    "paper": {
+      "path": "/home/maxon/workspace/PaperRewiev/PRCTF.pdf",
+      "sha256": "2a2769fdef9ae41dca73d5597182a607eeb02754b8d3d371935bde56fb159617"
+    },
+    "primary": {
+      "path": "/home/maxon/workspace/PhysicsRelationCTF/runs/multiseed_100_v1/summary.json",
+      "sha256": "6aee66f64e9084f078f3982586cb7c79b0bd1cc6fbaab2c7e8f9d2db56182861"
+    },
+    "ablation": {
+      "path": "/home/maxon/workspace/PhysicsRelationCTF/runs/paper_minimal_v1/summary.json",
+      "sha256": "5fa47b32391e6124ed5abc528b5aee5fb9184d4ae52bcdf05ade16efc056e44b"
+    },
+    "comparators": {
+      "path": "/home/maxon/workspace/PhysicsRelationCTF/runs/physics_ai_comparison_v1/summary.json",
+      "sha256": "f7261cf15803c3ecadb405edf959c5e7bda5ef67eada6b45248b4992dbcd5d05"
+    },
+    "intervals": {
+      "path": "/home/maxon/workspace/PhysicsRelationCTF/预测策略/github_showcase_update_20261116/verification.json",
+      "sha256": "14882a9495e0b6894df877c0a05fdc2bc112ab3eb955a42669f96bc240369f18"
+    },
+    "missing": {
+      "path": "/home/maxon/workspace/PhysicsRelationCTF/预测策略/missing48_per_channel_20261117/local_metrics.json",
+      "sha256": "1af98d2bf98f6901aa734d8f87e182f70470bf67de14b1d29d9f785739760959"
+    }
+  },
+  "multi_seed_definition": "mean_s(sqrt(MSE_s)); Best=min_s(sqrt(MSE_s))",
+  "relative_reduction_definition": "100*(1-RMSE_PRCTF/RMSE_CTF)",
+  "precision": "All metric values, percentage gains and training times displayed with5 decimal places",
+  "training_time_source": "PDF reported one-decimal values retained and zero-padded; additional precision not recoverable from the PDF",
+  "normalized_metrics_source": "Archived scalar per-run normalized MSE, not mean of channel-wise RMSE",
+  "original_pdf_values_matched": true,
+  "sources_unchanged": true,
+  "new_training": false,
+  "new_inference": false,
+  "new_test_evaluation": false,
+  "outputs": {
+    "preview.tex": "9e561c82c190bb1bf465f265f8a93c29446576a3b22b4fbeeb839eb96e620745",
+    "table_06.tex": "8b992133f09b9431b9c3684ae4506ff422fb40d9de36afab838d8b4b364fa897",
+    "table_07.tex": "dc8b9894c9a1553038c6be76f3f11ec079acbdcd31348980f52ec0f7c2b6ed0b",
+    "table_08.tex": "f4088d10144347e4e3ccc49fa0fccc8a70281c538baa39e4e3764a62d7b140bf",
+    "table_09.tex": "082ae0e00d47e4a66d5c88a5b24f1a0593fb3daeccddc2a662b0658b2dd7c43c",
+    "table_10.tex": "26b2d2b2875db258071dad26a0a21f6c044b6659d2d99dd039e0e8491fc55507",
+    "tables_06_10_rmse.tex": "5e68c56bb680bff9a95dc38dffb58cf36bf4d399bbac2091afe2a614eb4ab727"
+  }
+}

@@ -1,0 +1,397 @@
+{
+  "reference_manuscript_sha256": "10c836e61748115565966e1e4443722899310c93a8beb5c1c6cf9d297817275c",
+  "new_files": [
+    {
+      "source": "PaperRewiev/revisions/2026-11-18_rmse_tables/convert_tables.py",
+      "path": "workspace/PaperRewiev/revisions/2026-11-18_rmse_tables/convert_tables.py",
+      "bytes": 11870,
+      "sha256": "94706cbbe7af6bd252a2697f14aa6d76985178e4ea68e5333ab7749eaceb5c0c"
+    },
+    {
+      "source": "PaperRewiev/revisions/2026-11-18_rmse_tables/converted_values.json",
+      "path": "workspace/PaperRewiev/revisions/2026-11-18_rmse_tables/converted_values.json",
+      "bytes": 15561,
+      "sha256": "ff631871b3791a992ce4dceb8a93a758355728cfe15ebff65afcf5347289d1df"
+    },
+    {
+      "source": "PaperRewiev/revisions/2026-11-18_rmse_tables/provenance.json",
+      "path": "workspace/PaperRewiev/revisions/2026-11-18_rmse_tables/provenance.json",
+      "bytes": 2587,
+      "sha256": "f692c6d99db4252d5654946e989f68f138097bf9720d167f76c257dc411ed5ec"
+    },
+    {
+      "source": "PaperRewiev/revisions/2026-11-18_rmse_tables/tables_06_10_rmse.tex",
+      "path": "workspace/PaperRewiev/revisions/2026-11-18_rmse_tables/tables_06_10_rmse.tex",
+      "bytes": 4644,
+      "sha256": "5e68c56bb680bff9a95dc38dffb58cf36bf4d399bbac2091afe2a614eb4ab727"
+    },
+    {
+      "source": "PaperRewiev/revisions/2026-11-18_rmse_tables/verification.json",
+      "path": "workspace/PaperRewiev/revisions/2026-11-18_rmse_tables/verification.json",
+      "bytes": 496,
+      "sha256": "3489ed015b3297129317a61245673fbf5b8f954dba6eb30017cf79781c5acf3e"
+    },
+    {
+      "source": "PhysicsRelationCTF/paper/eaai_draft/review/section_4_2/lowpass_training_seed42/README.md",
+      "path": "workspace/PhysicsRelationCTF/paper/eaai_draft/review/section_4_2/lowpass_training_seed42/README.md",
+      "bytes": 2991,
+      "sha256": "314671efebb186238174987dda2b9445024d31156e44026b8aa8a335be16ef4b"
+    },
+    {
+      "source": "PhysicsRelationCTF/paper/eaai_draft/review/section_4_2/lowpass_training_seed42/code/causal_lowpass.py",
+      "path": "workspace/PhysicsRelationCTF/paper/eaai_draft/review/section_4_2/lowpass_training_seed42/code/causal_lowpass.py",
+      "bytes": 797,
+      "sha256": "447347ba80291b4eea77def0c5cce8448ce12138e8efdb24cd9060ca7531439c"
+    },
+    {
+      "source": "PhysicsRelationCTF/paper/eaai_draft/review/section_4_2/lowpass_training_seed42/code/filtered_data.py",
+      "path": "workspace/PhysicsRelationCTF/paper/eaai_draft/review/section_4_2/lowpass_training_seed42/code/filtered_data.py",
+      "bytes": 9000,
+      "sha256": "32d78ce6997ea6aedbdbe898a586a4372b453169460d5c8c5b77fd80fcd0e199"
+    },
+    {
+      "source": "PhysicsRelationCTF/paper/eaai_draft/review/section_4_2/lowpass_training_seed42/code/launch.py",
+      "path": "workspace/PhysicsRelationCTF/paper/eaai_draft/review/section_4_2/lowpass_training_seed42/code/launch.py",
+      "bytes": 951,
+      "sha256": "00aaff30db94a35df813edba702d9a879e2c6c0096b4807742dfff97f78ee54f"
+    },
+    {
+      "source": "PhysicsRelationCTF/paper/eaai_draft/review/section_4_2/lowpass_training_seed42/code/plot_filtered_results.py",
+      "path": "workspace/PhysicsRelationCTF/paper/eaai_draft/review/section_4_2/lowpass_training_seed42/code/plot_filtered_results.py",
+      "bytes": 7773,
+      "sha256": "e91be2bba98400bdc192b4939ce29f8eac2a9ebf56cd6e04205bf5ad7d601388"
+    },
+    {
+      "source": "PhysicsRelationCTF/paper/eaai_draft/review/section_4_2/lowpass_training_seed42/code/run_pair.py",
+      "path": "workspace/PhysicsRelationCTF/paper/eaai_draft/review/section_4_2/lowpass_training_seed42/code/run_pair.py",
+      "bytes": 10823,
+      "sha256": "c8b304b978d0b3bcf66bf8aa138593c9fbba349d927a124974a76927da37a5b5"
+    },
+    {
+      "source": "PhysicsRelationCTF/paper/eaai_draft/review/section_4_2/lowpass_training_seed42/code/test_causal_lowpass.py",
+      "path": "workspace/PhysicsRelationCTF/paper/eaai_draft/review/section_4_2/lowpass_training_seed42/code/test_causal_lowpass.py",
+      "bytes": 1774,
+      "sha256": "10ec5e83d59a158eab82f5b034439757ddcf86935b961d41ee2dc54d0aa6290f"
+    },
+    {
+      "source": "PhysicsRelationCTF/paper/eaai_draft/review/section_4_2/lowpass_training_seed42/code/test_filtered_protocol.py",
+      "path": "workspace/PhysicsRelationCTF/paper/eaai_draft/review/section_4_2/lowpass_training_seed42/code/test_filtered_protocol.py",
+      "bytes": 2873,
+      "sha256": "9b68bb36816c29a5e07793c53c103fb7ab8a0a30f57abff59c55bfeaf954ea55"
+    },
+    {
+      "source": "PhysicsRelationCTF/paper/eaai_draft/review/section_4_2/lowpass_training_seed42/protocol.json",
+      "path": "workspace/PhysicsRelationCTF/paper/eaai_draft/review/section_4_2/lowpass_training_seed42/protocol.json",
+      "bytes": 8603,
+      "sha256": "43cb2791d61eb67f9c89c65c8f5dfa64c657c41d8bbb8e7c60b142ae79cf42b6"
+    },
+    {
+      "source": "PhysicsRelationCTF/paper/eaai_draft/review/section_4_2/rolling_all_channels_stride24_20261109/plot_results.py",
+      "path": "workspace/PhysicsRelationCTF/paper/eaai_draft/review/section_4_2/rolling_all_channels_stride24_20261109/plot_results.py",
+      "bytes": 9676,
+      "sha256": "ee9c8cfe64fbd4386e8d8f911c16879f473d2697ea0ccb6906aa72335e260e18"
+    },
+    {
+      "source": "PhysicsRelationCTF/paper/eaai_draft/review/section_4_2/rolling_all_channels_stride24_20261109/protocol.json",
+      "path": "workspace/PhysicsRelationCTF/paper/eaai_draft/review/section_4_2/rolling_all_channels_stride24_20261109/protocol.json",
+      "bytes": 2664,
+      "sha256": "b0c3cbc70b72f0fd5548f37235687aced6f33c3f36aaef53d7c24e86d0ae188d"
+    },
+    {
+      "source": "PhysicsRelationCTF/paper/eaai_draft/review/section_4_2/rolling_all_channels_stride24_20261109/run_analysis.py",
+      "path": "workspace/PhysicsRelationCTF/paper/eaai_draft/review/section_4_2/rolling_all_channels_stride24_20261109/run_analysis.py",
+      "bytes": 10524,
+      "sha256": "fb7f41e89c1ee9037ab2a77a5dd9b54f5465e0bafa326c9a41479923bab0b488"
+    },
+    {
+      "source": "PhysicsRelationCTF/paper/eaai_draft/review/section_4_2/rolling_all_channels_stride24_20261109/test_protocol.py",
+      "path": "workspace/PhysicsRelationCTF/paper/eaai_draft/review/section_4_2/rolling_all_channels_stride24_20261109/test_protocol.py",
+      "bytes": 1407,
+      "sha256": "a76fd0c363288f80d328f548986168a1a925a0130553f8d968a89a00cde59993"
+    },
+    {
+      "source": "PhysicsRelationCTF/paper/eaai_draft/review/section_4_2/rolling_all_channels_weighted24_20261110/plot_results.py",
+      "path": "workspace/PhysicsRelationCTF/paper/eaai_draft/review/section_4_2/rolling_all_channels_weighted24_20261110/plot_results.py",
+      "bytes": 9647,
+      "sha256": "3ff67d397031e9ab9d249151654761230592189d098892ed7a1220918d6a5083"
+    },
+    {
+      "source": "PhysicsRelationCTF/paper/eaai_draft/review/section_4_2/rolling_all_channels_weighted24_20261110/protocol.json",
+      "path": "workspace/PhysicsRelationCTF/paper/eaai_draft/review/section_4_2/rolling_all_channels_weighted24_20261110/protocol.json",
+      "bytes": 3491,
+      "sha256": "7a5e19c8e6240c002b695328c67f5165cb33f41a50b072e4acbc709dc1c8105b"
+    },
+    {
+      "source": "PhysicsRelationCTF/paper/eaai_draft/review/section_4_2/rolling_all_channels_weighted24_20261110/run_analysis.py",
+      "path": "workspace/PhysicsRelationCTF/paper/eaai_draft/review/section_4_2/rolling_all_channels_weighted24_20261110/run_analysis.py",
+      "bytes": 9518,
+      "sha256": "835791fa696ce562a9f152ecd1772755e1eca429815c5dab76f8179784810468"
+    },
+    {
+      "source": "PhysicsRelationCTF/paper/eaai_draft/review/section_4_2/rolling_all_channels_weighted24_20261110/test_protocol.py",
+      "path": "workspace/PhysicsRelationCTF/paper/eaai_draft/review/section_4_2/rolling_all_channels_weighted24_20261110/test_protocol.py",
+      "bytes": 1452,
+      "sha256": "a273bd35ccddc14fcdd6e347c48257071d3a2c4f9b78e0340a72bbb9f58654fc"
+    },
+    {
+      "source": "PhysicsRelationCTF/paper/eaai_draft/review/section_4_2/transition_metric_screen_20261112/analyze.py",
+      "path": "workspace/PhysicsRelationCTF/paper/eaai_draft/review/section_4_2/transition_metric_screen_20261112/analyze.py",
+      "bytes": 11252,
+      "sha256": "b3508a2fb1cd4ec6175e7b8157d307130efa1486f1fc43deb704d78faed2444f"
+    },
+    {
+      "source": "PhysicsRelationCTF/预测策略/directional_accuracy_20261118/README.md",
+      "path": "workspace/PhysicsRelationCTF/预测策略/directional_accuracy_20261118/README.md",
+      "bytes": 4106,
+      "sha256": "9e16567db915f1461e38e78c453bbac9838977b27adbfdc0c6ba5213696adb0f"
+    },
+    {
+      "source": "PhysicsRelationCTF/预测策略/directional_accuracy_20261118/calculate_da.py",
+      "path": "workspace/PhysicsRelationCTF/预测策略/directional_accuracy_20261118/calculate_da.py",
+      "bytes": 8608,
+      "sha256": "c21205995bee059b8297c4000061e450a97ed430045a6bb3dd1585045a3d7f81"
+    },
+    {
+      "source": "PhysicsRelationCTF/预测策略/directional_accuracy_20261118/case_directional_accuracy.csv",
+      "path": "workspace/PhysicsRelationCTF/预测策略/directional_accuracy_20261118/case_directional_accuracy.csv",
+      "bytes": 4634,
+      "sha256": "25ccf2417688d25aa8bd4ae72e0c94ac83c5c95565a8f20c67fcfabe4ad9e8da"
+    },
+    {
+      "source": "PhysicsRelationCTF/预测策略/directional_accuracy_20261118/pooled_case_accuracy.csv",
+      "path": "workspace/PhysicsRelationCTF/预测策略/directional_accuracy_20261118/pooled_case_accuracy.csv",
+      "bytes": 586,
+      "sha256": "b4407b3c4de9bbe801e53faa880be0134104ff1c6124890fff592b19586fa8db"
+    },
+    {
+      "source": "PhysicsRelationCTF/预测策略/directional_accuracy_20261118/results.json",
+      "path": "workspace/PhysicsRelationCTF/预测策略/directional_accuracy_20261118/results.json",
+      "bytes": 24459,
+      "sha256": "5c531f496719e47d35e9d0a9caa89c0a9ee28207df17749f539b7cce948ba093"
+    },
+    {
+      "source": "PhysicsRelationCTF/预测策略/four_selected_intervals_20261112/FIGURE_CONTRACT.md",
+      "path": "workspace/PhysicsRelationCTF/预测策略/four_selected_intervals_20261112/FIGURE_CONTRACT.md",
+      "bytes": 1412,
+      "sha256": "50822ab30a3e0f46b7c574162efcb710d9e473bd75775c16e71c73735be0fe7b"
+    },
+    {
+      "source": "PhysicsRelationCTF/预测策略/four_selected_intervals_20261112/README.md",
+      "path": "workspace/PhysicsRelationCTF/预测策略/four_selected_intervals_20261112/README.md",
+      "bytes": 980,
+      "sha256": "2e94028268cb3e29d2ae01e4396cc10d7fa5bfdf168df907bebd8e614eb0a66a"
+    },
+    {
+      "source": "PhysicsRelationCTF/预测策略/four_selected_intervals_20261112/caption.txt",
+      "path": "workspace/PhysicsRelationCTF/预测策略/four_selected_intervals_20261112/caption.txt",
+      "bytes": 703,
+      "sha256": "c2190f0e5ff10854c0cd83995bbe56a8b509a45be8b7c1b1a7df30da8d229b1e"
+    },
+    {
+      "source": "PhysicsRelationCTF/预测策略/four_selected_intervals_20261112/provenance.json",
+      "path": "workspace/PhysicsRelationCTF/预测策略/four_selected_intervals_20261112/provenance.json",
+      "bytes": 3202,
+      "sha256": "5469842870161c384bbe7a8ee041facbf92ae2c1858377da28e877b6087fe78c"
+    },
+    {
+      "source": "PhysicsRelationCTF/预测策略/four_selected_intervals_20261112/render_four_intervals.py",
+      "path": "workspace/PhysicsRelationCTF/预测策略/four_selected_intervals_20261112/render_four_intervals.py",
+      "bytes": 8060,
+      "sha256": "c2b0fedc4dbc6911d4be4553179e53801031b75c99ee4aad26632d3c8677b609"
+    },
+    {
+      "source": "PhysicsRelationCTF/预测策略/github_showcase_update_20261116/verification.json",
+      "path": "workspace/PhysicsRelationCTF/预测策略/github_showcase_update_20261116/verification.json",
+      "bytes": 2607,
+      "sha256": "14882a9495e0b6894df877c0a05fdc2bc112ab3eb955a42669f96bc240369f18"
+    },
+    {
+      "source": "PhysicsRelationCTF/预测策略/missing48_per_channel_20261117/FIGURE_CONTRACT.md",
+      "path": "workspace/PhysicsRelationCTF/预测策略/missing48_per_channel_20261117/FIGURE_CONTRACT.md",
+      "bytes": 1839,
+      "sha256": "2f61c21f51e75090b2f226a0cdcef1a775b7acb9a0125f060333f3ed0abf0c3c"
+    },
+    {
+      "source": "PhysicsRelationCTF/预测策略/missing48_per_channel_20261117/README.md",
+      "path": "workspace/PhysicsRelationCTF/预测策略/missing48_per_channel_20261117/README.md",
+      "bytes": 5337,
+      "sha256": "8c6bd5be669279aba37043701ae28e846e1062cfa6439b29a244e598d9862ade"
+    },
+    {
+      "source": "PhysicsRelationCTF/预测策略/missing48_per_channel_20261117/caption_en.txt",
+      "path": "workspace/PhysicsRelationCTF/预测策略/missing48_per_channel_20261117/caption_en.txt",
+      "bytes": 950,
+      "sha256": "1e2d066b21bcdfc45ac14de71e0fe61107c5fa69c3bbc3ac9bd5c0befb3a33a6"
+    },
+    {
+      "source": "PhysicsRelationCTF/预测策略/missing48_per_channel_20261117/caption_zh.txt",
+      "path": "workspace/PhysicsRelationCTF/预测策略/missing48_per_channel_20261117/caption_zh.txt",
+      "bytes": 698,
+      "sha256": "382a43766b04f857a3c35d2de185718e335c5b3f920153a87671da45f3393906"
+    },
+    {
+      "source": "PhysicsRelationCTF/预测策略/missing48_per_channel_20261117/four_cases_per_channel_missing48_matched_lowpass_comparison.pdf",
+      "path": "figures/industrial/paper_figure_08_selected_windows.pdf",
+      "bytes": 37596,
+      "sha256": "4d1842d446ad94ae61852729722ee8dd1411e67e5b2138f16ffe6245a37edcc3"
+    },
+    {
+      "source": "PhysicsRelationCTF/预测策略/missing48_per_channel_20261117/four_cases_per_channel_missing48_matched_lowpass_comparison.png",
+      "path": "figures/industrial/paper_figure_08_selected_windows.png",
+      "bytes": 764373,
+      "sha256": "b4ea6fc2e338072b5a4e42f74bb97df125403395d4fe03a2baf51b7bf38837e4"
+    },
+    {
+      "source": "PhysicsRelationCTF/预测策略/missing48_per_channel_20261117/local_metrics.json",
+      "path": "workspace/PhysicsRelationCTF/预测策略/missing48_per_channel_20261117/local_metrics.json",
+      "bytes": 4279,
+      "sha256": "1af98d2bf98f6901aa734d8f87e182f70470bf67de14b1d29d9f785739760959"
+    },
+    {
+      "source": "PhysicsRelationCTF/预测策略/missing48_per_channel_20261117/protocol.json",
+      "path": "workspace/PhysicsRelationCTF/预测策略/missing48_per_channel_20261117/protocol.json",
+      "bytes": 7228,
+      "sha256": "155d7db712682d4f5e85e12dd0b9e46c79435481fb2d785724aaaae18a095427"
+    },
+    {
+      "source": "PhysicsRelationCTF/预测策略/missing48_per_channel_20261117/render_figures.py",
+      "path": "workspace/PhysicsRelationCTF/预测策略/missing48_per_channel_20261117/render_figures.py",
+      "bytes": 8014,
+      "sha256": "0bb1d2cc215f9f3fbe44a2687062bf9fc9868c4d1978b5e1bf187dbb44458d17"
+    },
+    {
+      "source": "PhysicsRelationCTF/预测策略/missing48_per_channel_20261117/run_experiment.py",
+      "path": "workspace/PhysicsRelationCTF/预测策略/missing48_per_channel_20261117/run_experiment.py",
+      "bytes": 14929,
+      "sha256": "65f9644053c6107bc22ed76c1c14d81baf79733c4b99666952b8a454da61413f"
+    },
+    {
+      "source": "PhysicsRelationCTF/预测策略/missing48_per_channel_20261117/three_channels_per_channel_missing48_matched_lowpass_comparison.pdf",
+      "path": "figures/industrial/paper_figure_08_missing48_rolling.pdf",
+      "bytes": 266633,
+      "sha256": "064b15b112407b5402f2014765038f695995941b0ca6aecc2b817224f027bba9"
+    },
+    {
+      "source": "PhysicsRelationCTF/预测策略/missing48_per_channel_20261117/three_channels_per_channel_missing48_matched_lowpass_comparison.png",
+      "path": "figures/industrial/paper_figure_08_missing48_rolling.png",
+      "bytes": 915277,
+      "sha256": "8835d8a4c4c9bfa0b3f919d20b1749360f735ed5164b568c95bbcd8509032742"
+    },
+    {
+      "source": "PhysicsRelationCTF/预测策略/missing48_per_channel_20261117/verification.json",
+      "path": "workspace/PhysicsRelationCTF/预测策略/missing48_per_channel_20261117/verification.json",
+      "bytes": 2431,
+      "sha256": "15752d34b336182fc39c9a139546bc9fac105186a07e09c0bec5cfb820e6f782"
+    },
+    {
+      "source": "PhysicsRelationCTF/预测策略/missing48_three_channels_20261117/FIGURE_CONTRACT.md",
+      "path": "workspace/PhysicsRelationCTF/预测策略/missing48_three_channels_20261117/FIGURE_CONTRACT.md",
+      "bytes": 2329,
+      "sha256": "487ae4551b55e6d2fc5d3f3b61676620b89b13810f237a1dc932d6b5628f0ebe"
+    },
+    {
+      "source": "PhysicsRelationCTF/预测策略/missing48_three_channels_20261117/README.md",
+      "path": "workspace/PhysicsRelationCTF/预测策略/missing48_three_channels_20261117/README.md",
+      "bytes": 4721,
+      "sha256": "d9c19e3e672f479a761c01afb74f33c83008f6b0202c7070af505ca0c7500a59"
+    },
+    {
+      "source": "PhysicsRelationCTF/预测策略/missing48_three_channels_20261117/protocol.json",
+      "path": "workspace/PhysicsRelationCTF/预测策略/missing48_three_channels_20261117/protocol.json",
+      "bytes": 6489,
+      "sha256": "d581ff6c79f1451f43dd5c16e3bc7da7974e7091af0bfa36e4f7df9fc779fe28"
+    },
+    {
+      "source": "PhysicsRelationCTF/预测策略/missing48_three_channels_20261117/render_figures.py",
+      "path": "workspace/PhysicsRelationCTF/预测策略/missing48_three_channels_20261117/render_figures.py",
+      "bytes": 7934,
+      "sha256": "97a561bb7ae7db777548e3a3415706db10191e300f04f37c34457670ee016ffc"
+    },
+    {
+      "source": "PhysicsRelationCTF/预测策略/missing48_three_channels_20261117/run_experiment.py",
+      "path": "workspace/PhysicsRelationCTF/预测策略/missing48_three_channels_20261117/run_experiment.py",
+      "bytes": 16176,
+      "sha256": "fe47c30aa23bc5eb76b5135ccb725587f4f72850170aac953d38186e6119cbde"
+    },
+    {
+      "source": "PhysicsRelationCTF/预测策略/rolling_all_channels_stride12_lowpass_20261118/FIGURE_CONTRACT.md",
+      "path": "workspace/PhysicsRelationCTF/预测策略/rolling_all_channels_stride12_lowpass_20261118/FIGURE_CONTRACT.md",
+      "bytes": 2238,
+      "sha256": "638a847dced010636640cb7c7bb975118e369d3ec748feaf8cc4b6111ada6650"
+    },
+    {
+      "source": "PhysicsRelationCTF/预测策略/rolling_all_channels_stride12_lowpass_20261118/README.md",
+      "path": "workspace/PhysicsRelationCTF/预测策略/rolling_all_channels_stride12_lowpass_20261118/README.md",
+      "bytes": 1160,
+      "sha256": "b7ad8ecc77486de34bf23576ed967a4031de58ebd4d3c8058c56a150843b22e2"
+    },
+    {
+      "source": "PhysicsRelationCTF/预测策略/rolling_all_channels_stride12_lowpass_20261118/build_attachment.py",
+      "path": "workspace/PhysicsRelationCTF/预测策略/rolling_all_channels_stride12_lowpass_20261118/build_attachment.py",
+      "bytes": 13663,
+      "sha256": "72ab265619ef55bf775f2867d8ab527bb1c04622dbef080ad45dfa2c85229c0e"
+    },
+    {
+      "source": "PhysicsRelationCTF/预测策略/rolling_all_channels_stride12_lowpass_20261118/metrics.csv",
+      "path": "workspace/PhysicsRelationCTF/预测策略/rolling_all_channels_stride12_lowpass_20261118/metrics.csv",
+      "bytes": 10096,
+      "sha256": "ca933ec702396b41279b838d0a1acd6304cf1dc40eaaf96d04aef7ee57598611"
+    },
+    {
+      "source": "PhysicsRelationCTF/预测策略/rolling_all_channels_stride12_lowpass_20261118/provenance.json",
+      "path": "workspace/PhysicsRelationCTF/预测策略/rolling_all_channels_stride12_lowpass_20261118/provenance.json",
+      "bytes": 20740,
+      "sha256": "9a452931b8f3a30aa97719cd69bafd28612a23d1ff33cb363e0f953cb182b33d"
+    },
+    {
+      "source": "PhysicsRelationCTF/预测策略/validation_three_strategies_20261112/full96_stride12_three_channels/render_full96.py",
+      "path": "workspace/PhysicsRelationCTF/预测策略/validation_three_strategies_20261112/full96_stride12_three_channels/render_full96.py",
+      "bytes": 13275,
+      "sha256": "1a8e4a040cf0c6880f988dd4b75adcd849ba0635838df166dbd9a1bbc432a6ea"
+    },
+    {
+      "source": "PhysicsRelationCTF/预测策略/validation_three_strategies_20261112/matched_ctf_prctf_lowpass_comparison_20261112/render_comparison.py",
+      "path": "workspace/PhysicsRelationCTF/预测策略/validation_three_strategies_20261112/matched_ctf_prctf_lowpass_comparison_20261112/render_comparison.py",
+      "bytes": 8675,
+      "sha256": "c495eb17187c9e060c435269ccf5dbd72f2d44676708ee8a7ec09629ec15a65b"
+    },
+    {
+      "source": "PhysicsRelationCTF/预测策略/validation_three_strategies_20261112/plot_validation.py",
+      "path": "workspace/PhysicsRelationCTF/预测策略/validation_three_strategies_20261112/plot_validation.py",
+      "bytes": 15282,
+      "sha256": "122a2fe02b38444432448a26c95dcf4daea3a824ecf739773ff9a796e4f1ceb1"
+    }
+  ],
+  "verified_existing_files": [
+    {
+      "source": "PhysicsRelationCTF/physics.py",
+      "path": "workspace/PhysicsRelationCTF/physics.py",
+      "sha256": "feb15b5f348001260a521145b72278801fca630efb42f60827d1f3413126cd93"
+    },
+    {
+      "source": "PhysicsRelationCTF/random_gap_data.py",
+      "path": "workspace/PhysicsRelationCTF/random_gap_data.py",
+      "sha256": "9b3a73b39beb3e8f802ea63cf3d511b1e65a0b6e2bc9f86c96cc534bda454f76"
+    },
+    {
+      "source": "PhysicsRelationCTF/relation_model.py",
+      "path": "workspace/PhysicsRelationCTF/relation_model.py",
+      "sha256": "0ba057ac1d611c0a909b5fb5fca7085f55af1ab90efda01365d8164216263dc8"
+    },
+    {
+      "source": "PhysicsRelationCTF/预测策略/PRCTF_CTF_four_selected_intervals.pdf",
+      "path": "figures/industrial/selected_dynamic_intervals.pdf",
+      "sha256": "f8d02b04d4272c67473ff3469bf696fe87b88ea0cd64884d05ac8c0b8f6c6e7d"
+    },
+    {
+      "source": "PhysicsRelationCTF/预测策略/PRCTF_CTF_four_selected_intervals.png",
+      "path": "figures/industrial/selected_dynamic_intervals.png",
+      "sha256": "81faf4aabb86b220f01e15c605ab3068a975d5856edfeb0288fe5c8865c0e690"
+    },
+    {
+      "source": "PhysicsRelationCTF/预测策略/rolling_all_channels_stride12_lowpass_20261118/all_56_channels_truth_PRCTF_stride12_lowpass_full_test.pdf",
+      "path": "figures/industrial/all_56_channels_truth_PRCTF_full_test.pdf",
+      "sha256": "e2f5dff00f221388d422d9ac284da726a604fc3eb013a1f6ac80a9b325eced04"
+    }
+  ]
+}

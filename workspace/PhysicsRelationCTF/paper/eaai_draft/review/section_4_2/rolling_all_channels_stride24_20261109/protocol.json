@@ -1,0 +1,30 @@
+{
+  "seed": 42,
+  "training": false,
+  "selected_channel_count": 56,
+  "input_length": 96,
+  "output_length": 96,
+  "update_stride": 24,
+  "minimum_lead": 1,
+  "weights": "per-channel shared inverse isotonic validation MSE; mean of CTF and PRCTF validation errors; non-increasing with lead",
+  "weight_epsilon": 1e-08,
+  "test_start": 19387,
+  "test_end_exclusive": 24234,
+  "displayed_points": 4847,
+  "warmup_excluded": 96,
+  "no_equation_intervention": "same Physics checkpoint, gamma=0 only; beta/rho unchanged; equation features remain in bias/lag preparation",
+  "selection": "exploratory channel ranking on complete common test region, all channels retained; no model or weight tuning on test",
+  "source_sha256": {
+    "/home/maxon/workspace/PhysicsRelationCTF/paper/eaai_draft/review/section_4_2/lowpass_training_seed42/runs/CTF_seed42/best.pth": "361174605ccae57d7e5201eea81af6b18598fdeef03b64d4dc271ddab5a11335",
+    "/home/maxon/workspace/PhysicsRelationCTF/paper/eaai_draft/review/section_4_2/lowpass_training_seed42/runs/Physics_seed42/best.pth": "517157f0dee8a4c0f4488bc57a97f15dd13494c22f8a32c323954eff3323ccfe",
+    "/home/maxon/workspace/PhysicsRelationCTF/paper/eaai_draft/review/section_4_2/lowpass_training_seed42/data/values.npy": "b3ea706c24c91e0b9dfbf98b2289bf0b59867bf9b67b5cea7c1beba406d0e762",
+    "/home/maxon/workspace/PhysicsRelationCTF/paper/eaai_draft/review/section_4_2/lowpass_training_seed42/data/raw_values.npy": "4d86513f0aea20ba20af11cb56f69f8d98024d375221cb0138631c73392b35be",
+    "/home/maxon/workspace/PhysicsRelationCTF/paper/eaai_draft/review/section_4_2/lowpass_training_seed42/data/scalers.json": "d3391aafddf8cc8e41857a348cf6703d0d210594e69dc9cdd323db1eac931d5f",
+    "/home/maxon/workspace/PhysicsRelationCTF/paper/eaai_draft/review/section_4_2/lowpass_training_seed42/data/metadata.json": "99b4363c169007b65e2749bd0fe4d808c07525ff9ed9604dd3b75c54ca11d58b",
+    "/home/maxon/workspace/PhysicsRelationCTF/paper/eaai_draft/review/section_4_2/lowpass_training_seed42/data/graph.json": "83879eca33e77e73dea407f63b9c937eb75629bf78d62088af11db9cecf785c2",
+    "/home/maxon/workspace/PhysicsRelationCTF/physics.py": "feb15b5f348001260a521145b72278801fca630efb42f60827d1f3413126cd93",
+    "/home/maxon/workspace/PhysicsRelationCTF/relation_model.py": "0ba057ac1d611c0a909b5fb5fca7085f55af1ab90efda01365d8164216263dc8",
+    "/home/maxon/workspace/PhysicsRelationCTF/paper/eaai_draft/review/section_4_2/lowpass_training_seed42/complete_test_predictions_seed42.npz": "a0744a7d9b481c6599e1b43e44619a0e9419df426be7b272f4db136449870399"
+  },
+  "script_sha256": "fb7f41e89c1ee9037ab2a77a5dd9b54f5465e0bafa326c9a41479923bab0b488"
+}

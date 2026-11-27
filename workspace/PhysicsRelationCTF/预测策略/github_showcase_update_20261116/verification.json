@@ -1,0 +1,76 @@
+{
+  "date": "2026-11-16",
+  "finished_graphics_copied": [
+    "figures/industrial/selected_dynamic_intervals.png",
+    "figures/industrial/selected_dynamic_intervals.pdf",
+    "figures/industrial/rolling_prediction_application.png",
+    "figures/industrial/rolling_prediction_application.pdf"
+  ],
+  "all_channel_pdf_sha256_before": "3f9eee2c153b2de7053f751ab5635584f9493e2ca69a5684a66a92b3522666c3",
+  "all_channel_pdf_sha256_after": "3f9eee2c153b2de7053f751ab5635584f9493e2ca69a5684a66a92b3522666c3",
+  "original_all_channel_attachment_paragraphs_unchanged": true,
+  "industrial_raw_time_series_uploaded": false,
+  "model_code_modified": false,
+  "paper_modified": false,
+  "new_training": false,
+  "new_inference": false,
+  "metrics": [
+    {
+      "panel": "a",
+      "channel": "FT010304",
+      "name": "Hydrogen outlet flow",
+      "start_s": 96,
+      "end_exclusive_s": 192,
+      "CTF_MSE": 4845.621739017504,
+      "PRCTF_MSE": 1236.079758404544,
+      "MSE_reduction_percent": 74.49079137871024,
+      "CTF_TDI": 12.311957465277779,
+      "PRCTF_TDI": 7.860568576388889,
+      "TDI_reduction_percent": 36.15500542007809
+    },
+    {
+      "panel": "b",
+      "channel": "TT010403",
+      "name": "Hydrogen-side stack outlet temperature 1",
+      "start_s": 1824,
+      "end_exclusive_s": 1920,
+      "CTF_MSE": 0.021868319166890204,
+      "PRCTF_MSE": 0.0024505977241929505,
+      "MSE_reduction_percent": 88.79384508022325,
+      "CTF_TDI": 14.28515625,
+      "PRCTF_TDI": 1.1643880208333333,
+      "TDI_reduction_percent": 91.84896545437972
+    },
+    {
+      "panel": "c",
+      "channel": "TT010403",
+      "name": "Hydrogen-side stack outlet temperature 1",
+      "start_s": 1920,
+      "end_exclusive_s": 2016,
+      "CTF_MSE": 0.03894500781554154,
+      "PRCTF_MSE": 0.008597222708821186,
+      "MSE_reduction_percent": 77.92471181533479,
+      "CTF_TDI": 28.97406684027778,
+      "PRCTF_TDI": 3.400173611111111,
+      "TDI_reduction_percent": 88.26476921636551
+    },
+    {
+      "panel": "d",
+      "channel": "PIC010306_PV",
+      "name": "Hydrogen-minus-oxygen separator level",
+      "start_s": 192,
+      "end_exclusive_s": 288,
+      "CTF_MSE": 0.5012954898918305,
+      "PRCTF_MSE": 0.1883186033993786,
+      "MSE_reduction_percent": 62.43361306920715,
+      "CTF_TDI": 2.7001953125,
+      "PRCTF_TDI": 1.5738932291666667,
+      "TDI_reduction_percent": 41.71187462326702
+    }
+  ],
+  "published_commits": {
+    "PRCTF_git_publish": "eccf2c2e3e25f89312582bf163a1fbd87abe8d7a",
+    "field-mx_profile": "384caebb01e7ac79685fe488b597dae2fe5d8ffc"
+  },
+  "repositories_clean": true
+}

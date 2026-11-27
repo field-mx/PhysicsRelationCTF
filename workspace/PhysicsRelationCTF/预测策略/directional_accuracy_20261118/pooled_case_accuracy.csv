@@ -1,0 +1,7 @@
+﻿experiment,model,cases,anchored_correct,anchored_points,anchored_DA_percent,adjacent_correct,adjacent_pairs,adjacent_MDA_percent
+single96,CTF,4,358,384,93.22916666666667,200,380,52.63157894736842
+single96,PRCTF,4,374,384,97.39583333333333,207,380,54.473684210526315
+missing48_rolling_filtered,CTF,4,328,384,85.41666666666667,274,380,72.10526315789474
+missing48_rolling_filtered,PRCTF,4,363,384,94.53125,288,380,75.78947368421052
+no_gap_rolling_filtered,CTF,4,341,384,88.80208333333333,286,380,75.26315789473684
+no_gap_rolling_filtered,PRCTF,4,360,384,93.75,297,380,78.15789473684211

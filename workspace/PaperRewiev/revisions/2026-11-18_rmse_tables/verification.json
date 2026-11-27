@@ -1,0 +1,19 @@
+{
+  "status": "passed",
+  "tables": [
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "source_pdf_unchanged": true,
+  "original_mse_means_match_pdf": true,
+  "runwise_rmse_mean_independently_verified": true,
+  "gain_conversion_verified": true,
+  "numeric_data_five_decimal_places": true,
+  "latex_braces_and_environments_balanced": true,
+  "latex_compilation_performed": false,
+  "compilation_note": "No LaTeX compiler available in environment; static checks only.",
+  "output_hashes_verified": true
+}

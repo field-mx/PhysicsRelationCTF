@@ -1,0 +1,114 @@
+% Required packages: \usepackage{booktabs,array,graphicx}
+% Table 6
+\begin{table}[htbp]
+\centering\small
+\caption{Ablation results of the two physics-injection components. Normalized RMSE and MAE are averaged across three random seeds. RMSE is calculated separately for each run before averaging. Bold denotes the lowest unrounded mean error within each dataset.}
+\label{tab:ablation}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcc@{}}
+\toprule
+Configuration & RMSE & MAE \\
+\midrule
+\multicolumn{3}{@{}l}{\textit{LBNL chiller plant}}\\
+Full PRCTF & \textbf{0.05050} & \textbf{0.00456} \\
+w/o attention bias & 0.05051 & 0.00460 \\
+w/o equation messages & 0.05070 & 0.00465 \\
+\addlinespace[4pt]
+\multicolumn{3}{@{}l}{\textit{Tennessee Eastman Process}}\\
+Full PRCTF & 0.90619 & 0.70024 \\
+w/o attention bias & \textbf{0.90619} & \textbf{0.70023} \\
+w/o equation messages & 0.90944 & 0.70287 \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+% Table 7
+\begin{table}[htbp]
+\centering\small
+\caption{Prediction performance of PRCTF and Original CTF across three datasets. Each metric is averaged across three random seeds; RMSE is calculated separately for each run before averaging.}
+\label{tab:cross-scenario}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llcc@{}}
+\toprule
+Dataset & Metric & Original CTF & PRCTF \\
+\midrule
+Industrial Electrolyzer & RMSE & 0.33017 & \textbf{0.32952} \\
+ & MAE & 0.10809 & \textbf{0.10776} \\
+\addlinespace[3pt]
+LBNL & RMSE & 0.05069 & \textbf{0.05050} \\
+ & MAE & 0.00463 & \textbf{0.00456} \\
+\addlinespace[3pt]
+TEP & RMSE & 0.90944 & \textbf{0.90619} \\
+ & MAE & 0.70287 & \textbf{0.70024} \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+% Table 8
+\begin{table}[htbp]
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\caption{Forecasting performance and recorded training time on the industrial electrolyzer dataset. Mean and Best denote the average and minimum, respectively, across three random seeds. RMSE is calculated separately for each run before averaging. Training time is the reported average duration in seconds.}
+\label{tab:industrial-comparison}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lccccc@{}}
+\toprule
+Models & \multicolumn{2}{c}{RMSE} & \multicolumn{2}{c}{MAE} & Training Time (s) \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+& Mean & Best & Mean & Best & \\
+\midrule
+Original CTF & 0.33017 & 0.32952 & 0.10809 & 0.10796 & 514.10000 \\
+MTGNN & 0.33184 & 0.33127 & 0.10800 & 0.10701 & 182.20000 \\
+PatchTST & 0.33384 & 0.33280 & 0.11124 & 0.11022 & 89.20000 \\
+PhyGNN & 0.38273 & 0.37901 & 0.18030 & 0.17610 & \textbf{69.80000} \\
+PRCTF (Ours) & \textbf{0.32952} & \textbf{0.32822} & \textbf{0.10776} & \textbf{0.10695} & 615.20000 \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+% Table 9
+\begin{table}[htbp]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\caption{Comparison of model performance over variable-operating-condition intervals. Gain is the percentage reduction relative to CTF, recalculated separately for RMSE and TDI.}
+\label{tab:variable-operating-intervals}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}p{0.35\linewidth}lrrrr@{}}
+\toprule
+Channel & Model & \multicolumn{2}{c}{RMSE} & \multicolumn{2}{c}{TDI} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+& & Value $\downarrow$ & Gain (\%) & Value $\downarrow$ & Gain (\%) \\
+\midrule
+Hydrogen outlet flow & CTF & 69.61050 & -- & 12.31196 & -- \\
+ & PRCTF & 35.15793 & 49.49336 & 7.86057 & 36.15501 \\
+\addlinespace[3pt]
+Hydrogen-side stack outlet temperature 1 (Case 1) & CTF & 0.14788 & -- & 14.28516 & -- \\
+ & PRCTF & 0.04950 & 66.52440 & 1.16439 & 91.84897 \\
+\addlinespace[3pt]
+Hydrogen-side stack outlet temperature 1 (Case 2) & CTF & 0.19734 & -- & 28.97407 & -- \\
+ & PRCTF & 0.09272 & 53.01565 & 3.40017 & 88.26477 \\
+\addlinespace[3pt]
+Hydrogen-minus-oxygen separator level & CTF & 0.70802 & -- & 2.70020 & -- \\
+ & PRCTF & 0.43396 & 38.70858 & 1.57389 & 41.71187 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+% Table 10
+\begin{table}[htbp]
+\centering\small
+\caption{RMSE and TDI reductions of PRCTF relative to CTF for the intervals in Figure~8. Percentages are calculated from the archived unrounded metrics.}
+\label{tab:rolling-interval-reductions}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}clrr@{}}
+\toprule
+Interval & Channel & \multicolumn{2}{c}{Reduction (\%)} \\
+\cmidrule(lr){3-4}
+& & RMSE & TDI \\
+\midrule
+a & Hydrogen outlet flow & 38.49518 & 63.93953 \\
+b & Hydrogen-side stack outlet temperature 1 & 48.64805 & 75.43117 \\
+c & Hydrogen-side stack outlet temperature 1 & 57.82360 & 82.03032 \\
+d & Hydrogen-minus-oxygen separator level & 30.45142 & 61.19063 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
